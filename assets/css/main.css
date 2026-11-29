@@ -2125,10 +2125,14 @@ body.nav-open .nav-toggle-bar:last-child {
   color: var(--ink);
 }
 
-.error-page p {
+.error-page p:not(.error-code) {
   margin-top: 12px;
   font-size: 15px;
   color: var(--muted);
+}
+
+.error-code {
+  font-size: clamp(3.4rem, 8vw, 5.5rem);
 }
 
 .error-page .btn {
