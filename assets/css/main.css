@@ -2830,3 +2830,9 @@ body.lightbox-open {
     right: 10px;
   }
 }
+
+/* hidden 카드가 display 규칙에 덮이지 않도록 */
+.work-card[hidden],
+.post-card[hidden] {
+  display: none;
+}
