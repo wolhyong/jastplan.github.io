@@ -101,18 +101,23 @@
   /* ---------------- responsive tables ---------------- */
   if (postBody) {
     Array.prototype.forEach.call(postBody.querySelectorAll("table"), function (table) {
+      var wrap;
       if (table.parentNode && table.parentNode.classList.contains("table-scroll")) {
-        return;
+        wrap = table.parentNode;
+      } else {
+        wrap = doc.createElement("div");
+        wrap.className = "table-scroll";
+        table.parentNode.insertBefore(wrap, table);
+        wrap.appendChild(table);
       }
-      var wrap = doc.createElement("div");
-      wrap.className = "table-scroll";
-      table.parentNode.insertBefore(wrap, table);
-      wrap.appendChild(table);
 
-      var hint = doc.createElement("p");
-      hint.className = "table-hint";
-      hint.textContent = "표는 옆으로 넘겨 볼 수 있습니다";
-      wrap.parentNode.insertBefore(hint, wrap.nextSibling);
+      var next = wrap.nextElementSibling;
+      if (!next || !next.classList.contains("table-hint")) {
+        var hint = doc.createElement("p");
+        hint.className = "table-hint";
+        hint.textContent = "표는 옆으로 넘겨 볼 수 있습니다";
+        wrap.parentNode.insertBefore(hint, wrap.nextSibling);
+      }
     });
   }
 
