@@ -45,7 +45,7 @@ description: "자스트기획은 브랜드 블로그를 디자인하고 검색�
 
     <div class="service-grid">
       {% for service in site.data.services %}
-      <a class="service-card" href="{{ '/services/' | relative_url }}#{{ service.anchor }}" data-reveal>
+      <a class="service-card" href="{{ '/services/' | relative_url }}#{{ service.anchor }}">
         <span class="service-top">
           <span class="service-num">{{ service.num }}</span>
           <span class="service-en">{{ service.en }}</span>
@@ -116,7 +116,7 @@ description: "자스트기획은 브랜드 블로그를 디자인하고 검색�
 <section class="cta-band" id="contact">
   <div class="container cta-band-inner">
     <p class="section-label">Contact</p>
-    <h2 class="cta-title">지금 블로그에서 <span>무엇이 문제인지</span>부터 같이 보겠습니다.</h2>
+    <h2 class="cta-title">지금 블로그에서 <span>무엇이 문제인지</span>,<br>같이 보겠습니다.</h2>
     <p class="cta-desc">운영 중인 블로그의 화면, 글 구성, 검색 유입을 확인하고 필요한 순서를 정리합니다. 상담은 평일 9시부터 6시까지 받습니다.</p>
     <div class="cta-actions">
       <a class="btn btn-primary" href="{{ site.contact_url }}" target="_blank" rel="noopener">1:1 문의 남기기 <span class="arrow" aria-hidden="true">↗</span></a>

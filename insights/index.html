@@ -21,3 +21,21 @@ description: "자스트기획의 블로그 마케팅·디자인·검색 인사�
 </div>
 
 <p class="empty-note" data-empty hidden>이 카테고리의 글은 아직 없습니다. 다른 카테고리를 눌러 보세요.</p>
+
+<section class="insights-cats">
+  <h2 class="related-title">카테고리로 찾기</h2>
+  <div class="category-cards">
+    {% for cat in site.data.categories %}
+    {% assign cat_posts = site.categories[cat.name] %}
+    <a class="category-card" href="{{ '/categories/' | relative_url }}#{{ cat.slug }}">
+      <span class="category-card-en">{{ cat.en }}</span>
+      <span class="category-card-name">{{ cat.name }}</span>
+      <span class="category-card-desc">{{ cat.desc }}</span>
+      <span class="category-card-foot">
+        <span>{% if cat_posts %}글 {{ cat_posts.size }}편{% else %}글 0편{% endif %}</span>
+        <span class="arrow" aria-hidden="true">↗</span>
+      </span>
+    </a>
+    {% endfor %}
+  </div>
+</section>

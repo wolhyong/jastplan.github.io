@@ -208,26 +208,4 @@
     }
   }
 
-  /* ---------------- reveal on scroll ---------------- */
-  var revealTargets = doc.querySelectorAll("[data-reveal]");
-  if (revealTargets.length) {
-    if ("IntersectionObserver" in window) {
-      var observer = new IntersectionObserver(
-        function (entries) {
-          entries.forEach(function (entry) {
-            if (entry.isIntersecting) {
-              entry.target.classList.add("is-visible");
-              observer.unobserve(entry.target);
-            }
-          });
-        },
-        { rootMargin: "0px 0px -8% 0px", threshold: 0.06 }
-      );
-
-      Array.prototype.forEach.call(revealTargets, function (el) {
-        el.classList.add("reveal");
-        observer.observe(el);
-      });
-    }
-  }
 })();
