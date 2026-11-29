@@ -26,7 +26,7 @@ permalink: /portfolio/
   {% for work in works %}
   {% assign cover = work.images | first %}
   <article class="work-card" id="{{ work.slug }}" data-category="{{ work.category_slug }}">
-    <button class="work-card-inner" type="button" data-work="{{ forloop.index0 }}" aria-haspopup="dialog">
+    <button class="work-card-inner" type="button" data-work="{{ forloop.index0 }}" aria-haspopup="dialog" aria-label="{{ work.title }} {{ work.design }} 크게 보기">
       <span class="work-thumb">
         <img src="{{ cover.src | prepend: '/assets/images/' | relative_url }}" alt="{{ cover.alt }}" width="{{ cover.width }}" height="{{ cover.height }}" loading="lazy" decoding="async">
       </span>
