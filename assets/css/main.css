@@ -476,15 +476,6 @@ body.nav-open .nav-toggle-bar:last-child {
   pointer-events: none;
 }
 
-.hero-watermark {
-  position: absolute;
-  left: 50%;
-  top: 43%;
-  width: min(520px, 64vw);
-  transform: translate(-50%, -50%);
-  opacity: 0.05;
-  pointer-events: none;
-}
 
 .hero-inner {
   position: relative;
