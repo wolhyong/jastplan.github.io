@@ -67,20 +67,20 @@
   source_url: "https://blog.naver.com/jastplan/222551475732"
   images:
     - src: "portfolio/lashgirl/01.webp"
-      alt: "래쉬걸 블로그 디자인 2018년 기본형 화면"
-      caption: "2018 기본형"
-      width: 500
-      height: 500
-    - src: "portfolio/lashgirl/02.webp"
-      alt: "래쉬걸 블로그 디자인 2020년 3차 리뉴얼 화면"
-      caption: "2020 3차 리뉴얼"
-      width: 500
-      height: 500
-    - src: "portfolio/lashgirl/03.webp"
       alt: "래쉬걸 블로그 디자인 2021년 고급형 스크린 목업"
       caption: "2021 고급형"
       width: 966
       height: 773
+    - src: "portfolio/lashgirl/02.webp"
+      alt: "래쉬걸 블로그 디자인 2018년 기본형 화면"
+      caption: "2018 기본형"
+      width: 500
+      height: 500
+    - src: "portfolio/lashgirl/03.webp"
+      alt: "래쉬걸 블로그 디자인 2020년 3차 리뉴얼 화면"
+      caption: "2020 3차 리뉴얼"
+      width: 500
+      height: 500
 
 - slug: "cafe-wolsyul"
   order: 105
@@ -203,15 +203,15 @@
   source_url: "https://blog.naver.com/jastplan/222147076068"
   images:
     - src: "portfolio/jast/01.webp"
-      alt: "자스트 블로그 디자인 2018년 기본형 화면"
-      caption: "2018 기본형"
-      width: 500
-      height: 500
-    - src: "portfolio/jast/02.webp"
       alt: "자스트 블로그 디자인 2020년 프리미엄 스크린 목업"
       caption: "2020 프리미엄"
       width: 966
       height: 773
+    - src: "portfolio/jast/02.webp"
+      alt: "자스트 블로그 디자인 2018년 기본형 화면"
+      caption: "2018 기본형"
+      width: 500
+      height: 500
 
 - slug: "bareungmama"
   order: 112
@@ -244,10 +244,10 @@
   source_url: "https://blog.naver.com/jastplan/221784518104"
   images:
     - src: "portfolio/chakhan/01.webp"
-      alt: "착한화장지 블로그 디자인 스크린 목업"
+      alt: "착한화장지 블로그 디자인 첫 화면"
       caption: "블로그 첫 화면"
-      width: 890
-      height: 890
+      width: 500
+      height: 500
 
 - slug: "daram"
   order: 110
