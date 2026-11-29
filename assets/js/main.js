@@ -218,4 +218,198 @@
     }
   }
 
+  /* ---------------- portfolio filters ---------------- */
+  var workFilterBar = doc.querySelector("[data-work-filters]");
+  if (workFilterBar) {
+    var workCards = doc.querySelectorAll(".work-card[data-category]");
+    var workEmpty = doc.querySelector("[data-work-empty]");
+
+    var applyWorkFilter = function (value) {
+      var shown = 0;
+      Array.prototype.forEach.call(workCards, function (card) {
+        var match = value === "all" || card.getAttribute("data-category") === value;
+        card.hidden = !match;
+        if (match) {
+          shown += 1;
+        }
+      });
+      if (workEmpty) {
+        workEmpty.hidden = shown !== 0;
+      }
+      Array.prototype.forEach.call(workFilterBar.querySelectorAll("[data-work-filter]"), function (btn) {
+        var on = btn.getAttribute("data-work-filter") === value;
+        btn.classList.toggle("is-active", on);
+        btn.setAttribute("aria-pressed", on ? "true" : "false");
+      });
+    };
+
+    workFilterBar.addEventListener("click", function (event) {
+      var btn = event.target.closest("[data-work-filter]");
+      if (!btn) {
+        return;
+      }
+      var value = btn.getAttribute("data-work-filter");
+      applyWorkFilter(value);
+      try {
+        var url = new URL(window.location.href);
+        if (value === "all") {
+          url.searchParams.delete("category");
+        } else {
+          url.searchParams.set("category", value);
+        }
+        window.history.replaceState({}, "", url);
+      } catch (error) {
+        /* history is optional */
+      }
+    });
+
+    var workParams = new URLSearchParams(window.location.search);
+    var workInitial = workParams.get("category");
+    if (workInitial && workFilterBar.querySelector('[data-work-filter="' + workInitial + '"]')) {
+      applyWorkFilter(workInitial);
+    }
+  }
+
+  /* ---------------- portfolio lightbox ---------------- */
+  var lightbox = doc.querySelector("[data-lightbox]");
+  if (lightbox) {
+    var dataScript = doc.getElementById("portfolio-data");
+    var assetBase = dataScript ? dataScript.getAttribute("data-base") || "" : "";
+    var works = [];
+    try {
+      works = JSON.parse(dataScript ? dataScript.textContent : "[]");
+    } catch (error) {
+      works = [];
+    }
+
+    var lbImage = lightbox.querySelector("[data-lightbox-image]");
+    var lbTitle = lightbox.querySelector("[data-lightbox-title]");
+    var lbDesc = lightbox.querySelector("[data-lightbox-desc]");
+    var lbIndustry = lightbox.querySelector("[data-lightbox-industry]");
+    var lbDesign = lightbox.querySelector("[data-lightbox-design]");
+    var lbPeriod = lightbox.querySelector("[data-lightbox-period]");
+    var lbCategory = lightbox.querySelector("[data-lightbox-category]");
+    var lbSource = lightbox.querySelector("[data-lightbox-source]");
+    var lbCaption = lightbox.querySelector("[data-lightbox-caption]");
+    var lbCount = lightbox.querySelector("[data-lightbox-count]");
+    var lbPrev = lightbox.querySelector("[data-lightbox-prev]");
+    var lbNext = lightbox.querySelector("[data-lightbox-next]");
+    var lbClose = lightbox.querySelector(".lightbox-close");
+
+    var state = { work: 0, image: 0 };
+    var lastFocused = null;
+
+    var renderImage = function () {
+      var work = works[state.work];
+      if (!work || !work.images || !work.images.length) {
+        return;
+      }
+      var image = work.images[state.image];
+      lbImage.src = assetBase + image.src;
+      lbImage.alt = image.alt || work.title;
+      lbCaption.textContent = image.caption || "";
+      var many = work.images.length > 1;
+      lbCount.textContent = many ? state.image + 1 + " / " + work.images.length : "";
+      lbPrev.hidden = !many;
+      lbNext.hidden = !many;
+      lbPrev.disabled = state.image === 0;
+      lbNext.disabled = state.image === work.images.length - 1;
+      lbPrev.style.opacity = state.image === 0 ? "0.35" : "1";
+      lbNext.style.opacity = state.image === work.images.length - 1 ? "0.35" : "1";
+    };
+
+    var renderWork = function () {
+      var work = works[state.work];
+      if (!work) {
+        return;
+      }
+      lbTitle.textContent = work.title;
+      lbDesc.textContent = work.desc;
+      lbIndustry.textContent = work.industry;
+      lbDesign.textContent = work.design;
+      lbPeriod.textContent = work.period;
+      lbCategory.textContent = work.category;
+      if (work.source_url) {
+        lbSource.href = work.source_url;
+        lbSource.hidden = false;
+      } else {
+        lbSource.hidden = true;
+      }
+      renderImage();
+    };
+
+    var openWork = function (index, imageIndex) {
+      state.work = index;
+      state.image = imageIndex || 0;
+      lastFocused = doc.activeElement;
+      lightbox.hidden = false;
+      lightbox.setAttribute("aria-hidden", "false");
+      doc.body.classList.add("lightbox-open");
+      renderWork();
+      if (lbClose) {
+        lbClose.focus();
+      }
+    };
+
+    var closeWork = function () {
+      lightbox.hidden = true;
+      lightbox.setAttribute("aria-hidden", "true");
+      doc.body.classList.remove("lightbox-open");
+      lbImage.removeAttribute("src");
+      if (lastFocused && typeof lastFocused.focus === "function") {
+        lastFocused.focus();
+      }
+    };
+
+    var stepImage = function (delta) {
+      var work = works[state.work];
+      if (!work || work.images.length < 2) {
+        return;
+      }
+      var next = state.image + delta;
+      if (next < 0 || next >= work.images.length) {
+        return;
+      }
+      state.image = next;
+      renderImage();
+    };
+
+    Array.prototype.forEach.call(doc.querySelectorAll("[data-work]"), function (btn) {
+      btn.addEventListener("click", function () {
+        openWork(parseInt(btn.getAttribute("data-work"), 10), 0);
+      });
+    });
+
+    Array.prototype.forEach.call(lightbox.querySelectorAll("[data-lightbox-close]"), function (el) {
+      el.addEventListener("click", closeWork);
+    });
+
+    if (lbPrev) {
+      lbPrev.addEventListener("click", function () {
+        stepImage(-1);
+      });
+    }
+    if (lbNext) {
+      lbNext.addEventListener("click", function () {
+        stepImage(1);
+      });
+    }
+
+    doc.addEventListener("keydown", function (event) {
+      if (lightbox.hidden) {
+        return;
+      }
+      if (event.key === "Escape") {
+        event.preventDefault();
+        closeWork();
+      } else if (event.key === "ArrowRight") {
+        event.preventDefault();
+        stepImage(1);
+      } else if (event.key === "ArrowLeft") {
+        event.preventDefault();
+        stepImage(-1);
+      }
+    });
+  }
+
 })();

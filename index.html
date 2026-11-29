@@ -58,6 +58,41 @@ description: "자스트기획은 마성의 광고를 진행하는 광고실행�
   </div>
 </section>
 
+<section class="section" id="portfolio">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <p class="section-label">Work</p>
+        <h2 class="section-title">최근에 만든 화면</h2>
+        <p class="section-desc">브랜드 블로그와 카페 대문, 네이버 포스트까지. 실제로 문의를 받아 만든 작업입니다.</p>
+      </div>
+      <a class="link-arrow" href="{{ '/portfolio/' | relative_url }}">포트폴리오 전체 보기 <span aria-hidden="true">→</span></a>
+    </div>
+
+    {% assign works = site.data.portfolio | sort: "order" | reverse %}
+    <div class="work-grid work-grid--home">
+      {% for work in works limit: 3 %}
+      {% assign cover = work.images | first %}
+      <article class="work-card">
+        <a class="work-card-link" href="{{ '/portfolio/' | relative_url }}#{{ work.slug }}">
+          <span class="work-thumb">
+            <img src="{{ cover.src | prepend: '/assets/images/' | relative_url }}" alt="{{ cover.alt }}" width="{{ cover.width }}" height="{{ cover.height }}" loading="lazy" decoding="async">
+          </span>
+          <span class="work-body">
+            <span class="work-top">
+              <span class="tag">{{ work.category }}</span>
+            </span>
+            <span class="work-title">{{ work.title }}</span>
+            <span class="work-meta">{{ work.industry }} · {{ work.design }}</span>
+            <span class="work-period">{{ work.period }}</span>
+          </span>
+        </a>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
 <section class="section" id="insights">
   <div class="container">
     <div class="section-head">

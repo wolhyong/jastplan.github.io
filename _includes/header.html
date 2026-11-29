@@ -12,7 +12,7 @@
     <nav class="site-nav" id="site-nav" aria-label="주요 메뉴">
       <a class="nav-link{% if path == '/' %} is-active{% endif %}" href="{{ '/' | relative_url }}">홈</a>
       <a class="nav-link{% if path contains '/insights/' %} is-active{% endif %}" href="{{ '/insights/' | relative_url }}">인사이트</a>
-      <a class="nav-link{% if path contains '/categories/' %} is-active{% endif %}" href="{{ '/categories/' | relative_url }}">카테고리</a>
+      <a class="nav-link{% if path contains '/portfolio/' %} is-active{% endif %}" href="{{ '/portfolio/' | relative_url }}">포트폴리오</a>
       <a class="nav-link{% if path contains '/services/' %} is-active{% endif %}" href="{{ '/services/' | relative_url }}">서비스</a>
       <a class="nav-link{% if path contains '/about/' %} is-active{% endif %}" href="{{ '/about/' | relative_url }}">소개</a>
       <a class="nav-cta btn btn-primary" href="{{ '/services/' | relative_url }}#contact">문의하기</a>

@@ -1,0 +1,327 @@
+# 자스트기획 포트폴리오 — /portfolio/ 페이지와 홈 대표 작업 미리보기에서 함께 사용합니다.
+# 이미지는 assets/images/portfolio/<slug>/ 에 있고, 모든 경로는 relative_url 로 출력합니다.
+- slug: "blueinshutek"
+  order: 117
+  title: "블루인슈텍"
+  category: "블로그 디자인"
+  category_slug: "blog"
+  industry: "단열재 시공·판매"
+  design: "프리미엄 블로그 관리"
+  period: "2024"
+  desc: "단열재 시공과 판매를 함께 하는 블루인슈텍의 블로그. 시공 사례와 단열재 정보를 꾸준히 올리고, 블로그 안에서 앱 설치와 상담으로 이어지게 구성했습니다."
+  source_name: "네이버 블로그"
+  source_url: "https://blog.naver.com/jastplan/223551831305"
+  images:
+    - src: "portfolio/blueinshutek/01.webp"
+      alt: "블루인슈텍 블로그 디자인 첫 화면"
+      caption: "블로그 첫 화면"
+      width: 500
+      height: 500
+
+- slug: "jmring"
+  order: 116
+  title: "제이엠링"
+  category: "블로그 디자인"
+  category_slug: "blog"
+  industry: "쥬얼리·악세서리"
+  design: "고급형 블로그 디자인"
+  period: "2021"
+  desc: "쥬얼리 브랜드 제이엠링의 블로그. 금속 체인 이미지를 첫 화면에 크게 쓰고, 제품 목록을 바로 아래에 두어 어떤 제품을 다루는 곳인지 한눈에 보이게 했습니다."
+  source_name: "네이버 블로그"
+  source_url: "https://blog.naver.com/jastplan/222551475732"
+  images:
+    - src: "portfolio/jmring/01.webp"
+      alt: "제이엠링 블로그 디자인 스크린 목업"
+      caption: "블로그 첫 화면"
+      width: 966
+      height: 773
+
+- slug: "iloom"
+  order: 115
+  title: "일룸 강동점"
+  category: "블로그 디자인"
+  category_slug: "blog"
+  industry: "가구 판매"
+  design: "고급형 블로그 디자인"
+  period: "2021"
+  desc: "서울 강동구 일룸 강동점의 블로그. 가구 이미지와 심볼 로고, 슬로건을 첫 화면에 두고 하단 배너를 퀵메뉴처럼 쓸 수 있게 했습니다."
+  source_name: "네이버 블로그"
+  source_url: "https://blog.naver.com/jastplan/222491619609"
+  images:
+    - src: "portfolio/iloom/01.webp"
+      alt: "일룸 강동점 블로그 디자인 첫 화면"
+      caption: "블로그 첫 화면"
+      width: 500
+      height: 500
+
+- slug: "lashgirl"
+  order: 114
+  title: "래쉬걸"
+  category: "블로그 디자인"
+  category_slug: "blog"
+  industry: "속눈썹연장"
+  design: "고급형 블로그 디자인"
+  period: "2018 – 2021"
+  desc: "강동구 속눈썹연장 전문샵 래쉬걸의 블로그를 세 차례 리뉴얼했습니다. 어두웠던 첫 화면을 화사한 톤으로 옮기고, 지도와 SNS, 영업시간을 첫 화면에서 바로 볼 수 있게 정리했습니다."
+  source_name: "네이버 블로그"
+  source_url: "https://blog.naver.com/jastplan/222551475732"
+  images:
+    - src: "portfolio/lashgirl/01.webp"
+      alt: "래쉬걸 블로그 디자인 2018년 기본형 화면"
+      caption: "2018 기본형"
+      width: 500
+      height: 500
+    - src: "portfolio/lashgirl/02.webp"
+      alt: "래쉬걸 블로그 디자인 2020년 3차 리뉴얼 화면"
+      caption: "2020 3차 리뉴얼"
+      width: 500
+      height: 500
+    - src: "portfolio/lashgirl/03.webp"
+      alt: "래쉬걸 블로그 디자인 2021년 고급형 스크린 목업"
+      caption: "2021 고급형"
+      width: 966
+      height: 773
+
+- slug: "cafe-wolsyul"
+  order: 105
+  title: "월슐랭 맛집 가이드"
+  category: "카페 디자인"
+  category_slug: "cafe"
+  industry: "맛집 커뮤니티"
+  design: "프리미엄 카페 디자인"
+  period: "2021"
+  desc: "맛집 커뮤니티 월슐랭 맛집 가이드의 네이버 카페 대문. 지역별 맛집 소식을 배너로 나눠 첫 화면에서 바로 골라 볼 수 있게 했습니다."
+  source_name: "네이버 블로그"
+  source_url: "https://blog.naver.com/jastplan/222423752191"
+  images:
+    - src: "portfolio/cafe-wolsyul/01.webp"
+      alt: "월슐랭 맛집 가이드 카페 대문 디자인"
+      caption: "카페 대문"
+      width: 500
+      height: 500
+
+- slug: "cafe-jast"
+  order: 106
+  title: "자스트"
+  category: "카페 디자인"
+  category_slug: "cafe"
+  industry: "진로교육"
+  design: "프리미엄 카페 디자인"
+  period: "2021"
+  desc: "진로교육 브랜드 자스트의 네이버 카페 대문. 카페에 들어오자마자 브랜드와 메뉴가 보이도록 배너를 나눠 배치했습니다."
+  source_name: "네이버 블로그"
+  source_url: "https://blog.naver.com/jastplan/222419397248"
+  images:
+    - src: "portfolio/cafe-jast/01.webp"
+      alt: "자스트 카페 대문 디자인"
+      caption: "카페 대문"
+      width: 500
+      height: 500
+
+- slug: "cafe-smartauction"
+  order: 104
+  title: "스마트옥션"
+  category: "카페 디자인"
+  category_slug: "cafe"
+  industry: "부동산 경매 스터디"
+  design: "베이직 카페 디자인"
+  period: "2021"
+  desc: "부동산 경매 스터디 카페 스마트옥션의 대문. 스터디 일정과 공지, 후기를 첫 화면에 모아 스터디를 찾는 사람이 바로 판단할 수 있게 했습니다."
+  source_name: "네이버 블로그"
+  source_url: "https://blog.naver.com/jastplan/222423759218"
+  images:
+    - src: "portfolio/cafe-smartauction/01.webp"
+      alt: "스마트옥션 카페 대문 디자인"
+      caption: "카페 대문"
+      width: 500
+      height: 500
+
+- slug: "post-jastmedia"
+  order: 102
+  title: "자스트미디어"
+  category: "포스트 디자인"
+  category_slug: "post"
+  industry: "뉴스·미디어"
+  design: "포스트 디자인"
+  period: "2021"
+  desc: "뉴스·미디어 브랜드 자스트미디어의 네이버 포스트. 기사형 콘텐츠가 모바일에서 읽기 편하도록 표지와 본문 틀을 만들었습니다."
+  source_name: "네이버 블로그"
+  source_url: "https://blog.naver.com/jastplan/222453794370"
+  images:
+    - src: "portfolio/post-jastmedia/01.webp"
+      alt: "자스트미디어 네이버 포스트 표지 디자인"
+      caption: "포스트 표지"
+      width: 500
+      height: 500
+
+- slug: "post-wolsyul"
+  order: 101
+  title: "월슐랭 맛집 가이드"
+  category: "포스트 디자인"
+  category_slug: "post"
+  industry: "맛집 소개"
+  design: "포스트 디자인"
+  period: "2021"
+  desc: "월슐랭 맛집 가이드의 네이버 포스트. 맛집 사진과 정보를 한 장씩 넘겨 보기 좋게 배치해 모바일에서 읽히도록 했습니다."
+  source_name: "네이버 블로그"
+  source_url: "https://blog.naver.com/jastplan/222453795461"
+  images:
+    - src: "portfolio/post-wolsyul/01.webp"
+      alt: "월슐랭 맛집 가이드 네이버 포스트 디자인"
+      caption: "포스트 표지"
+      width: 500
+      height: 500
+
+- slug: "post-jast"
+  order: 103
+  title: "자스트"
+  category: "포스트 디자인"
+  category_slug: "post"
+  industry: "진로교육"
+  design: "포스트 디자인"
+  period: "2021"
+  desc: "자스트의 네이버 포스트 리뉴얼. 블로그와 달리 모바일에 맞춰 표지와 본문 레이아웃을 새로 만들었습니다."
+  source_name: "네이버 블로그"
+  source_url: "https://blog.naver.com/jastplan/222310087282"
+  images:
+    - src: "portfolio/post-jast/01.webp"
+      alt: "자스트 네이버 포스트 표지 디자인"
+      caption: "포스트 표지"
+      width: 500
+      height: 500
+
+- slug: "jast"
+  order: 113
+  title: "자스트"
+  category: "블로그 디자인"
+  category_slug: "blog"
+  industry: "진로교육·진로상담"
+  design: "프리미엄 블로그 디자인"
+  period: "2018 – 2020"
+  desc: "진로교육 기업 자스트의 블로그. 2018년 기본형으로 시작해 리뉴얼을 거치며 프리미엄 디자인으로 다듬었고, 상담 대상과 프로그램이 첫 화면에서 보이도록 메뉴를 다시 잡았습니다."
+  source_name: "네이버 블로그"
+  source_url: "https://blog.naver.com/jastplan/222147076068"
+  images:
+    - src: "portfolio/jast/01.webp"
+      alt: "자스트 블로그 디자인 2018년 기본형 화면"
+      caption: "2018 기본형"
+      width: 500
+      height: 500
+    - src: "portfolio/jast/02.webp"
+      alt: "자스트 블로그 디자인 2020년 프리미엄 스크린 목업"
+      caption: "2020 프리미엄"
+      width: 966
+      height: 773
+
+- slug: "bareungmama"
+  order: 112
+  title: "부릉마마 보험설계"
+  category: "블로그 디자인"
+  category_slug: "blog"
+  industry: "보험설계"
+  design: "프리미엄 블로그 디자인"
+  period: "2020"
+  desc: "보험설계사 부릉마마님의 블로그. 운영하던 블로그 주제에 맞춰 첫 화면과 배너를 맞춤으로 디자인했습니다."
+  source_name: "네이버 블로그"
+  source_url: "https://blog.naver.com/jastplan/222009812503"
+  images:
+    - src: "portfolio/bareungmama/01.webp"
+      alt: "부릉마마 보험설계 블로그 디자인"
+      caption: "블로그 첫 화면"
+      width: 500
+      height: 500
+
+- slug: "chakhan"
+  order: 111
+  title: "착한화장지"
+  category: "블로그 디자인"
+  category_slug: "blog"
+  industry: "생활용품 도매"
+  design: "베이직 블로그 디자인"
+  period: "2020"
+  desc: "생활용품 도매 업체 착한화장지의 블로그. 제품이 한눈에 보이도록 화면을 단순하게 잡고, 여러 차례 수정을 거쳐 문구와 이미지를 정리했습니다."
+  source_name: "네이버 블로그"
+  source_url: "https://blog.naver.com/jastplan/221784518104"
+  images:
+    - src: "portfolio/chakhan/01.webp"
+      alt: "착한화장지 블로그 디자인 스크린 목업"
+      caption: "블로그 첫 화면"
+      width: 890
+      height: 890
+
+- slug: "daram"
+  order: 110
+  title: "강의하는 다람쥐"
+  category: "블로그 디자인"
+  category_slug: "blog"
+  industry: "기업교육·강사"
+  design: "프리미엄 블로그 디자인"
+  period: "2018 – 2020"
+  desc: "이윤정 강사의 기업교육 브랜드 블로그. 홈페이지 없이 블로그 안에 세로 메뉴를 만들어 프로필, 강의 현장, 추천 강좌로 이어지도록 구성했습니다."
+  source_name: "네이버 블로그"
+  source_url: "https://blog.naver.com/jastplan/221242660036"
+  images:
+    - src: "portfolio/daram/01.webp"
+      alt: "강의하는 다람쥐 블로그 디자인 첫 화면"
+      caption: "블로그 첫 화면"
+      width: 500
+      height: 500
+    - src: "portfolio/daram/02.webp"
+      alt: "강의하는 다람쥐 블로그 세로 메뉴와 프로필 구성"
+      caption: "세로 메뉴와 프로필"
+      width: 500
+      height: 342
+
+- slug: "solfather"
+  order: 109
+  title: "솔이파파 태아보험"
+  category: "블로그 디자인"
+  category_slug: "blog"
+  industry: "태아보험 설계"
+  design: "기본형 블로그 디자인"
+  period: "2019"
+  desc: "태아보험 설계사 솔이파파님의 블로그. 아기 이미지와 짧은 문구만 남겨 깔끔하게 정리했습니다."
+  source_name: "네이버 블로그"
+  source_url: "https://blog.naver.com/jastplan/221631272964"
+  images:
+    - src: "portfolio/solfather/01.webp"
+      alt: "솔이파파 태아보험 블로그 디자인"
+      caption: "블로그 첫 화면"
+      width: 500
+      height: 500
+
+- slug: "truck"
+  order: 108
+  title: "국민중고트럭"
+  category: "블로그 디자인"
+  category_slug: "blog"
+  industry: "중고 화물차 매매"
+  design: "기본형 블로그 디자인"
+  period: "2019"
+  desc: "중고 트럭 매매 업체 국민중고트럭의 블로그. 차량 사진과 매물 메뉴를 첫 화면에 두어 어떤 업체인지 바로 읽히게 했습니다."
+  source_name: "네이버 블로그"
+  source_url: "https://blog.naver.com/jastplan/221443948717"
+  images:
+    - src: "portfolio/truck/01.webp"
+      alt: "국민중고트럭 블로그 디자인"
+      caption: "블로그 첫 화면"
+      width: 500
+      height: 500
+
+- slug: "simsung"
+  order: 107
+  title: "심성부동산"
+  category: "블로그 디자인"
+  category_slug: "blog"
+  industry: "부동산 중개"
+  design: "고급형 블로그 디자인"
+  period: "2018"
+  desc: "대구 심성부동산의 블로그. 건물 이미지를 배경으로 로고를 얹고, 하단 메뉴를 홈페이지 매물 목록과 연결해 매물을 바로 확인할 수 있게 했습니다."
+  source_name: "네이버 블로그"
+  source_url: "https://blog.naver.com/jastplan/221269459326"
+  images:
+    - src: "portfolio/simsung/01.webp"
+      alt: "심성부동산 블로그 디자인"
+      caption: "블로그 첫 화면"
+      width: 500
+      height: 500

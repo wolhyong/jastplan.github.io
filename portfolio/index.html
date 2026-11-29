@@ -1,0 +1,100 @@
+---
+layout: page
+title: "포트폴리오"
+eyebrow: "Portfolio"
+lead: "2018년부터 만들어 온 블로그 화면과 카페 대문, 네이버 포스트를 한곳에 모았습니다. 사진을 누르면 크게 볼 수 있습니다."
+description: "자스트기획이 만든 블로그 디자인, 카페 대문, 네이버 포스트 작업을 모은 포트폴리오입니다. 업종과 디자인 형태로 골라 볼 수 있습니다."
+permalink: /portfolio/
+---
+{% assign works = site.data.portfolio | sort: "order" | reverse %}
+{% assign blog_works = works | where: "category_slug", "blog" %}
+{% assign cafe_works = works | where: "category_slug", "cafe" %}
+{% assign post_works = works | where: "category_slug", "post" %}
+
+<div class="work-toolbar">
+  <div class="work-filters filters" data-work-filters role="group" aria-label="포트폴리오 분류">
+    <button class="chip is-active" type="button" data-work-filter="all" aria-pressed="true">전체 <span class="count">{{ works.size }}</span></button>
+    <button class="chip" type="button" data-work-filter="blog" aria-pressed="false">블로그 디자인 <span class="count">{{ blog_works.size }}</span></button>
+    <button class="chip" type="button" data-work-filter="cafe" aria-pressed="false">카페 디자인 <span class="count">{{ cafe_works.size }}</span></button>
+    <button class="chip" type="button" data-work-filter="post" aria-pressed="false">포스트 디자인 <span class="count">{{ post_works.size }}</span></button>
+  </div>
+  <p class="work-summary">2018 – 2024 · 작업 {{ works.size }}건</p>
+</div>
+
+<div class="work-grid">
+  {% for work in works %}
+  {% assign cover = work.images | first %}
+  <article class="work-card" id="{{ work.slug }}" data-category="{{ work.category_slug }}">
+    <button class="work-card-inner" type="button" data-work="{{ forloop.index0 }}" aria-haspopup="dialog">
+      <span class="work-thumb">
+        <img src="{{ cover.src | prepend: '/assets/images/' | relative_url }}" alt="{{ cover.alt }}" width="{{ cover.width }}" height="{{ cover.height }}" loading="lazy" decoding="async">
+      </span>
+      <span class="work-body">
+        <span class="work-top">
+          <span class="tag">{{ work.category }}</span>
+          {% if work.images.size > 1 %}<span class="work-count">사진 {{ work.images.size }}장</span>{% endif %}
+        </span>
+        <span class="work-title">{{ work.title }}</span>
+        <span class="work-meta">{{ work.industry }} · {{ work.design }}</span>
+        <span class="work-period">{{ work.period }}</span>
+      </span>
+    </button>
+  </article>
+  {% endfor %}
+</div>
+
+<p class="empty-note" data-work-empty hidden>이 분류에는 아직 작업이 없습니다.</p>
+
+<div class="lightbox" data-lightbox hidden>
+  <div class="lightbox-backdrop" data-lightbox-close></div>
+  <div class="lightbox-panel" role="dialog" aria-modal="true" aria-labelledby="lightbox-title">
+    <button class="lightbox-close" type="button" data-lightbox-close aria-label="닫기">
+      <span aria-hidden="true">×</span>
+    </button>
+    <figure class="lightbox-media">
+      <div class="lightbox-frame">
+        <img data-lightbox-image src="" alt="" width="960" height="720">
+        <button class="lightbox-nav lightbox-nav--prev" type="button" data-lightbox-prev aria-label="이전 사진">←</button>
+        <button class="lightbox-nav lightbox-nav--next" type="button" data-lightbox-next aria-label="다음 사진">→</button>
+      </div>
+      <figcaption class="lightbox-caption">
+        <span data-lightbox-caption></span>
+        <span class="lightbox-count" data-lightbox-count></span>
+      </figcaption>
+    </figure>
+    <div class="lightbox-info">
+      <p class="section-label">Portfolio</p>
+      <h2 class="lightbox-title" id="lightbox-title" data-lightbox-title></h2>
+      <p class="lightbox-desc" data-lightbox-desc></p>
+      <dl class="lightbox-facts">
+        <div><dt>업종</dt><dd data-lightbox-industry></dd></div>
+        <div><dt>디자인</dt><dd data-lightbox-design></dd></div>
+        <div><dt>기간</dt><dd data-lightbox-period></dd></div>
+        <div><dt>분류</dt><dd data-lightbox-category></dd></div>
+      </dl>
+      <a class="link-arrow lightbox-source" data-lightbox-source href="#" target="_blank" rel="noopener">원문 보기 <span aria-hidden="true">↗</span></a>
+    </div>
+  </div>
+</div>
+
+<script type="application/json" id="portfolio-data" data-base="{{ '/assets/images/' | relative_url }}">{{ works | jsonify }}</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  "name": "자스트기획 포트폴리오",
+  "description": "자스트기획이 2018년부터 만든 블로그 디자인, 카페 대문, 네이버 포스트 작업 모음입니다.",
+  "url": "{{ '/portfolio/' | absolute_url }}",
+  "isPartOf": { "@type": "WebSite", "name": "자스트기획", "url": "{{ '/' | absolute_url }}" },
+  "hasPart": [
+    {% for work in works %}{% assign cover = work.images | first %}{
+      "@type": "CreativeWork",
+      "name": "{{ work.title }} {{ work.design }}",
+      "about": "{{ work.industry }}",
+      "dateCreated": "{{ work.period }}",
+      "image": "{{ cover.src | prepend: '/assets/images/' | absolute_url }}"
+    }{% unless forloop.last %},{% endunless %}{% endfor %}
+  ]
+}
+</script>
