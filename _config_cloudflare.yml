@@ -1,0 +1,6 @@
+# Cloudflare Pages 배포용 덮어쓰기 설정
+# 빌드 명령: bundle exec jekyll build --config _config.yml,_config_cloudflare.yml
+# GitHub Pages(_config.yml)는 baseurl "/jastplan.github.io"를 그대로 쓰고,
+# Cloudflare Pages는 루트(/)에서 서빙하므로 url과 baseurl만 바꿔 줍니다.
+url: "https://jastplan.pages.dev"
+baseurl: ""
