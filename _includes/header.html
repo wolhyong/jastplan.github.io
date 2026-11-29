@@ -1,0 +1,28 @@
+{% assign path = page.url %}
+<header class="site-header" data-header>
+  <div class="container header-inner">
+    <a class="brand" href="{{ '/' | relative_url }}" aria-label="자스트기획 홈">
+      <img class="brand-mark" src="{{ '/assets/images/logo.svg' | relative_url }}" alt="" width="30" height="30">
+      <span class="brand-text">
+        <span class="brand-name">자스트기획</span>
+        <span class="brand-en">JASTPLAN</span>
+      </span>
+    </a>
+
+    <nav class="site-nav" id="site-nav" aria-label="주요 메뉴">
+      <a class="nav-link{% if path == '/' %} is-active{% endif %}" href="{{ '/' | relative_url }}">홈</a>
+      <a class="nav-link{% if path contains '/insights/' %} is-active{% endif %}" href="{{ '/insights/' | relative_url }}">인사이트</a>
+      <a class="nav-link{% if path contains '/categories/' %} is-active{% endif %}" href="{{ '/categories/' | relative_url }}">카테고리</a>
+      <a class="nav-link{% if path contains '/services/' %} is-active{% endif %}" href="{{ '/services/' | relative_url }}">서비스</a>
+      <a class="nav-link{% if path contains '/about/' %} is-active{% endif %}" href="{{ '/about/' | relative_url }}">소개</a>
+      <a class="nav-cta btn btn-primary" href="{{ '/services/' | relative_url }}#contact">문의하기</a>
+    </nav>
+
+    <a class="header-cta btn btn-primary btn-sm" href="{{ '/services/' | relative_url }}#contact">문의하기</a>
+
+    <button class="nav-toggle" type="button" aria-controls="site-nav" aria-expanded="false" aria-label="메뉴 열기" data-nav-toggle>
+      <span class="nav-toggle-bar"></span>
+      <span class="nav-toggle-bar"></span>
+    </button>
+  </div>
+</header>

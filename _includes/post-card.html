@@ -1,0 +1,18 @@
+{% capture post_chars %}{{ include.post.content | strip_html | strip_newlines | size }}{% endcapture %}
+{% assign post_minutes = post_chars | plus: 0 | divided_by: 500 %}
+{% if post_minutes < 1 %}{% assign post_minutes = 1 %}{% endif %}
+<article class="post-card" data-category="{{ include.post.category_slug }}">
+  <a class="post-card-link" href="{{ include.post.url | relative_url }}">
+    <span class="post-card-top">
+      <span class="tag">{{ include.post.category }}</span>
+      <span class="post-card-arrow" aria-hidden="true">↗</span>
+    </span>
+    <h3 class="post-card-title">{{ include.post.title }}</h3>
+    <p class="post-card-excerpt">{{ include.post.description | default: include.post.excerpt | strip_html }}</p>
+    <span class="post-card-meta">
+      <time datetime="{{ include.post.date | date_to_xmlschema }}">{{ include.post.date | date: "%Y.%m.%d" }}</time>
+      <span class="dot-sep" aria-hidden="true">·</span>
+      <span>{{ post_minutes }}분 읽기</span>
+    </span>
+  </a>
+</article>

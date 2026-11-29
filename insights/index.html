@@ -1,0 +1,23 @@
+---
+layout: page
+title: "인사이트"
+eyebrow: "Insights"
+lead: "블로그 마케팅과 디자인, 검색에 대해 현장에서 확인한 것들을 정리합니다. 글은 카테고리로 나눠 두었습니다."
+permalink: /insights/
+description: "자스트기획의 블로그 마케팅·디자인·검색 인사이트 모음."
+---
+<div class="filters" data-filters role="group" aria-label="카테고리 필터">
+  <button class="chip is-active" type="button" data-filter="all" aria-pressed="true">전체 <span class="count">{{ site.posts.size }}</span></button>
+  {% for cat in site.data.categories %}
+  {% assign cat_posts = site.categories[cat.name] %}
+  <button class="chip" type="button" data-filter="{{ cat.slug }}" aria-pressed="false">{{ cat.name }} <span class="count">{% if cat_posts %}{{ cat_posts.size }}{% else %}0{% endif %}</span></button>
+  {% endfor %}
+</div>
+
+<div class="post-grid">
+  {% for post in site.posts %}
+    {% include post-card.html post=post %}
+  {% endfor %}
+</div>
+
+<p class="empty-note" data-empty hidden>이 카테고리의 글은 아직 없습니다. 다른 카테고리를 눌러 보세요.</p>

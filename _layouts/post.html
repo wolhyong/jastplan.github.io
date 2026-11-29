@@ -1,0 +1,84 @@
+---
+layout: default
+---
+{% capture post_chars %}{{ content | strip_html | strip_newlines | size }}{% endcapture %}
+{% assign post_minutes = post_chars | plus: 0 | divided_by: 500 %}
+{% if post_minutes < 1 %}{% assign post_minutes = 1 %}{% endif %}
+{% assign related = site.categories[page.category] | where_exp: "p", "p.url != page.url" | slice: 0, 2 %}
+
+<div class="progress" aria-hidden="true"><span data-progress></span></div>
+
+<article class="post">
+  <header class="post-header">
+    <div class="container">
+      <div class="post-header-inner">
+        <a class="tag" href="{{ '/insights/' | relative_url }}?category={{ page.category_slug }}">{{ page.category }}</a>
+        <h1 class="post-title">{{ page.title }}</h1>
+        {% if page.description %}<p class="post-deck">{{ page.description }}</p>{% endif %}
+        <div class="post-meta">
+          <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%Y년 %-m월 %-d일" }}</time>
+          <span class="dot-sep" aria-hidden="true">·</span>
+          <span>{{ post_minutes }}분 읽기</span>
+          <span class="dot-sep" aria-hidden="true">·</span>
+          <span>자스트기획</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="container">
+    <div class="post-wrap">
+      <details class="toc" data-toc hidden>
+        <summary>목차</summary>
+        <ol></ol>
+      </details>
+
+      <div class="post-body" data-post-body>
+        {{ content }}
+      </div>
+
+      <div class="post-actions">
+        <span class="label">이 글 공유하기</span>
+        <button class="share-btn" type="button" data-copy-link data-label="링크 복사">링크 복사</button>
+        <a class="share-btn" href="https://twitter.com/intent/tweet?url={{ page.url | absolute_url | url_encode }}&amp;text={{ page.title | url_encode }}" target="_blank" rel="noopener">X에 공유 ↗</a>
+      </div>
+
+      <div class="post-author">
+        <img src="{{ '/assets/images/logo.svg' | relative_url }}" alt="" width="40" height="40">
+        <div>
+          <p class="post-author-name">자스트기획</p>
+          <p>브랜드 블로그를 디자인하고 운영하는 광고실행사입니다. 블로그의 첫 화면부터 글의 구조, 검색 유입까지 함께 봅니다.</p>
+          <a href="{{ '/services/' | relative_url }}">서비스 살펴보기 →</a>
+        </div>
+      </div>
+
+      {% if page.previous or page.next %}
+      <nav class="post-nav" aria-label="글 이동">
+        {% if page.previous %}
+        <a href="{{ page.previous.url | relative_url }}">
+          <span class="nav-label">이전 글</span>
+          <span class="nav-title">{{ page.previous.title }}</span>
+        </a>
+        {% endif %}
+        {% if page.next %}
+        <a class="next" href="{{ page.next.url | relative_url }}">
+          <span class="nav-label">다음 글</span>
+          <span class="nav-title">{{ page.next.title }}</span>
+        </a>
+        {% endif %}
+      </nav>
+      {% endif %}
+
+      {% if related.size > 0 %}
+      <section class="related">
+        <h2 class="related-title">같은 카테고리 글</h2>
+        <div class="post-grid">
+          {% for post in related %}
+            {% include post-card.html post=post %}
+          {% endfor %}
+        </div>
+      </section>
+      {% endif %}
+    </div>
+  </div>
+</article>

@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html lang="{{ site.lang | default: 'ko' }}">
+{% include head.html %}
+<body class="layout-{{ page.layout }}">
+  <a class="skip-link" href="#main">본문으로 바로 가기</a>
+  {% include header.html %}
+  <main id="main">
+    {{ content }}
+  </main>
+  {% include footer.html %}
+  <script src="{{ '/assets/js/main.js' | relative_url }}?v=1" defer></script>
+</body>
+</html>

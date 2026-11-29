@@ -1,13 +1,141 @@
-<!DOCTYPE html>
-<html lang="ko">
-<head>
-<meta charset="utf-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Page Title</title>
-    <link rel="stylesheet" href="#">
-<head>
-<body>
-    <h1>title</h1>
-</body>
-</html>
+---
+layout: home
+title: "자스트기획 — 브랜드 블로그를 디자인하는 광고실행사"
+description: "자스트기획은 브랜드 블로그를 디자인하고 검색에서 발견되게 만들며, 읽는 사람이 문의하게 만드는 일을 합니다. 블로그 디자인, 홈페이지형 블로그, 검색 유입 콘텐츠, 브랜드 블로그 운영."
+---
+<section class="hero">
+  <div class="hero-watermark" aria-hidden="true">
+    <img src="{{ '/assets/images/logo.svg' | relative_url }}" alt="" width="620" height="620">
+  </div>
+  <div class="container hero-inner">
+    <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>블로그 마케팅 · 브랜드 블로그 디자인</p>
+    <h1 class="hero-title">블로그를,<br><em>브랜드의 얼굴</em>로.</h1>
+    <p class="hero-lead">자스트기획은 브랜드 블로그를 디자인하고, 검색에서 발견되게 만들고, 읽는 사람이 자연스럽게 문의하게 만드는 일을 합니다. 2018년부터 블로그를 봐 왔습니다.</p>
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="{{ site.contact_url }}" target="_blank" rel="noopener">프로젝트 문의 <span class="arrow" aria-hidden="true">↗</span></a>
+      <a class="btn btn-ghost" href="{{ '/insights/' | relative_url }}">인사이트 읽기 <span class="arrow" aria-hidden="true">→</span></a>
+    </div>
+    <div class="hero-facts">
+      <div class="hero-fact">
+        <span class="hero-fact-label">Since</span>
+        <span class="hero-fact-value">2018년 설립</span>
+      </div>
+      <div class="hero-fact">
+        <span class="hero-fact-label">Work</span>
+        <span class="hero-fact-value">블로그 디자인 · 제작 · 운영</span>
+      </div>
+      <div class="hero-fact">
+        <span class="hero-fact-label">Hours</span>
+        <span class="hero-fact-value">평일 09:00 – 18:00</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section--surface" id="services">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <p class="section-label">Services</p>
+        <h2 class="section-title">브랜드 블로그에 필요한 네 가지</h2>
+        <p class="section-desc">화면을 만들고, 글을 쓰고, 검색에 맞추고, 꾸준히 굴러가게 하는 일까지 한곳에서 합니다.</p>
+      </div>
+      <a class="link-arrow" href="{{ '/services/' | relative_url }}">서비스 자세히 보기 <span aria-hidden="true">→</span></a>
+    </div>
+
+    <div class="service-grid">
+      {% for service in site.data.services %}
+      <a class="service-card" href="{{ '/services/' | relative_url }}#{{ service.anchor }}" data-reveal>
+        <span class="service-top">
+          <span class="service-num">{{ service.num }}</span>
+          <span class="service-en">{{ service.en }}</span>
+        </span>
+        <span class="service-title">{{ service.title }}</span>
+        <span class="service-summary">{{ service.summary }}</span>
+        <span class="service-tags">
+          {% for tag in service.tags %}<span class="tag">{{ tag }}</span>{% endfor %}
+        </span>
+      </a>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section" id="insights">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <p class="section-label">Insights</p>
+        <h2 class="section-title">블로그를 만들며 배운 것들</h2>
+        <p class="section-desc">화면과 글, 검색에 대해 현장에서 확인한 것들을 정리해 올립니다.</p>
+      </div>
+      <a class="link-arrow" href="{{ '/insights/' | relative_url }}">글 전체 보기 <span aria-hidden="true">→</span></a>
+    </div>
+
+    {% assign featured = site.posts.first %}
+    {% if featured %}
+    {% capture featured_chars %}{{ featured.content | strip_html | strip_newlines | size }}{% endcapture %}
+    {% assign featured_minutes = featured_chars | plus: 0 | divided_by: 500 %}
+    {% if featured_minutes < 1 %}{% assign featured_minutes = 1 %}{% endif %}
+    <a class="featured" href="{{ featured.url | relative_url }}">
+      <div class="featured-body">
+        <span class="tag">{{ featured.category }}</span>
+        <span class="featured-title">{{ featured.title }}</span>
+        <span class="featured-excerpt">{{ featured.description | default: featured.excerpt | strip_html }}</span>
+        <span class="featured-meta">
+          <time datetime="{{ featured.date | date_to_xmlschema }}">{{ featured.date | date: "%Y.%m.%d" }}</time>
+          <span class="dot-sep" aria-hidden="true">·</span>
+          <span>{{ featured_minutes }}분 읽기</span>
+        </span>
+        <span class="btn">글 읽기 <span class="arrow" aria-hidden="true">→</span></span>
+      </div>
+      <div class="featured-visual" aria-hidden="true">
+        <img src="{{ '/assets/images/logo-inverse.svg' | relative_url }}" alt="" width="220" height="220">
+        <span class="visual-label">JASTPLAN Insights</span>
+      </div>
+    </a>
+    {% endif %}
+
+    <div class="category-cards">
+      {% for cat in site.data.categories %}
+      {% assign cat_posts = site.categories[cat.name] %}
+      <a class="category-card" href="{{ '/insights/' | relative_url }}?category={{ cat.slug }}">
+        <span class="category-card-en">{{ cat.en }}</span>
+        <span class="category-card-name">{{ cat.name }}</span>
+        <span class="category-card-desc">{{ cat.desc }}</span>
+        <span class="category-card-foot">
+          <span>{% if cat_posts %}글 {{ cat_posts.size }}편{% else %}글 0편{% endif %}</span>
+          <span class="arrow" aria-hidden="true">↗</span>
+        </span>
+      </a>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="cta-band" id="contact">
+  <div class="container cta-band-inner">
+    <p class="section-label">Contact</p>
+    <h2 class="cta-title">지금 블로그에서 <span>무엇이 문제인지</span>부터 같이 보겠습니다.</h2>
+    <p class="cta-desc">운영 중인 블로그의 화면, 글 구성, 검색 유입을 확인하고 필요한 순서를 정리합니다. 상담은 평일 9시부터 6시까지 받습니다.</p>
+    <div class="cta-actions">
+      <a class="btn btn-primary" href="{{ site.contact_url }}" target="_blank" rel="noopener">1:1 문의 남기기 <span class="arrow" aria-hidden="true">↗</span></a>
+      <a class="btn btn-ghost" href="{{ '/services/' | relative_url }}">서비스 보기</a>
+    </div>
+    <p class="cta-note"><span class="eyebrow-dot" aria-hidden="true"></span>평일 09:00 – 18:00 · 주말·공휴일 휴무</p>
+  </div>
+</section>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "자스트기획",
+  "alternateName": "JASTPLAN",
+  "url": "https://wolhyong.github.io/jastplan.github.io/",
+  "logo": "https://wolhyong.github.io/jastplan.github.io/assets/images/logo.svg",
+  "description": "브랜드 블로그를 디자인하고 운영하는 광고실행사",
+  "foundingDate": "2018",
+  "areaServed": "KR"
+}
+</script>

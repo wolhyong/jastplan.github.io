@@ -1,0 +1,96 @@
+---
+layout: page
+title: "서비스"
+eyebrow: "Services"
+lead: "브랜드 블로그를 만들고 운영하는 일을 네 가지로 나눠 두었습니다. 필요한 부분만 맡겨도 되고, 처음부터 끝까지 맡겨도 됩니다."
+permalink: /services/
+description: "자스트기획의 서비스 — 브랜드 블로그 디자인, 홈페이지형 블로그, 검색 유입 콘텐츠 전략, 브랜드 블로그 운영."
+---
+{% for service in site.data.services %}
+<section class="service-detail" id="{{ service.anchor }}">
+  <div class="service-detail-head">
+    <p class="service-num">{{ service.num }}</p>
+    <h2>{{ service.title }}</h2>
+    <span class="service-en">{{ service.en }}</span>
+  </div>
+  <div class="service-detail-body">
+    <p>{{ service.description }}</p>
+    <ul class="deliverables">
+      {% for item in service.deliverables %}
+      <li>{{ item }}</li>
+      {% endfor %}
+    </ul>
+    <p class="fit-note"><strong>이런 경우에 필요합니다.</strong> {{ service.fit }}</p>
+    <div class="service-tags">
+      {% for tag in service.tags %}<span class="tag">{{ tag }}</span>{% endfor %}
+    </div>
+  </div>
+</section>
+{% endfor %}
+
+<section class="section-head" style="margin-top: clamp(48px, 6vw, 80px);">
+  <div>
+    <p class="section-label">Process</p>
+    <h2 class="section-title">일하는 순서</h2>
+    <p class="section-desc">규모와 관계없이 같은 순서로 진행합니다. 각 단계에서 확인할 것을 먼저 정해 두고 움직입니다.</p>
+  </div>
+</section>
+
+<div class="process-grid">
+  <div class="process-step">
+    <p class="process-num">Step 01</p>
+    <h3>진단</h3>
+    <p>지금 블로그의 화면과 글, 검색 상태를 확인합니다. 무엇이 문제이고 무엇이 괜찮은지 먼저 정리합니다.</p>
+  </div>
+  <div class="process-step">
+    <p class="process-num">Step 02</p>
+    <h3>설계</h3>
+    <p>첫 화면 구성과 메뉴, 다룰 주제와 글 구조를 정합니다. 이 단계에서 범위와 일정이 확정됩니다.</p>
+  </div>
+  <div class="process-step">
+    <p class="process-num">Step 03</p>
+    <h3>제작</h3>
+    <p>디자인과 글, 이미지를 만듭니다. 모바일 화면까지 확인한 뒤 적용합니다.</p>
+  </div>
+  <div class="process-step">
+    <p class="process-num">Step 04</p>
+    <h3>운영</h3>
+    <p>발행 일정을 지키고 결과를 봅니다. 유입과 문의가 어디서 나오는지 확인해 다음 달에 반영합니다.</p>
+  </div>
+</div>
+
+<section class="section-head" style="margin-top: clamp(56px, 7vw, 88px);">
+  <div>
+    <p class="section-label">FAQ</p>
+    <h2 class="section-title">자주 묻는 것</h2>
+  </div>
+</section>
+
+<div class="faq">
+  <details>
+    <summary>블로그 디자인만 따로 맡길 수 있나요?</summary>
+    <div class="faq-body">네. 화면 디자인만, 글 작성만, 운영만 나눠서 진행할 수 있습니다. 지금 필요한 범위를 먼저 정하고 일정과 비용을 안내합니다.</div>
+  </details>
+  <details>
+    <summary>홈페이지형 블로그는 일반 블로그와 무엇이 다른가요?</summary>
+    <div class="faq-body">첫 화면에서 회사 소개와 서비스를 바로 보여 주는 구조입니다. 메뉴와 첫 화면 구성이 다르고, 방문자가 문의 지점까지 헤매지 않게 만드는 데 초점을 둡니다.</div>
+  </details>
+  <details>
+    <summary>운영은 어떤 방식으로 진행되나요?</summary>
+    <div class="faq-body">매달 다룰 주제와 발행 편수를 정하고, 글 작성과 이미지 제작, 업로드까지 진행합니다. 발행 결과와 유입 지표는 정한 주기에 맞춰 공유합니다.</div>
+  </details>
+  <details>
+    <summary>상담은 어떻게 시작하나요?</summary>
+    <div class="faq-body">기존 블로그 주소와 원하는 방향을 1:1 문의로 남겨 주세요. 확인한 뒤 평일 9시부터 6시 사이에 답변드립니다.</div>
+  </details>
+</div>
+
+<section class="contact-section" id="contact">
+  <div class="contact-card">
+    <div>
+      <h2>블로그 상담은 이렇게 시작합니다.</h2>
+      <p>블로그 주소와 지금 고민을 1:1 문의로 남겨 주세요. 화면, 글, 검색 중 어디부터 손대야 할지 정리해 답변드립니다.<br>평일 09:00 – 18:00 · 주말·공휴일 휴무</p>
+    </div>
+    <a class="btn" href="{{ site.contact_url }}" target="_blank" rel="noopener">1:1 문의 남기기 <span class="arrow" aria-hidden="true">↗</span></a>
+  </div>
+</section>

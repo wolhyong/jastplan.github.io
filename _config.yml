@@ -1,0 +1,51 @@
+title: "자스트기획"
+tagline: "브랜드 블로그를 디자인하는 광고실행사"
+description: "자스트기획은 브랜드 블로그를 디자인하고 검색에서 발견되게 만들며, 읽는 사람이 문의하게 만드는 일을 합니다. 블로그 디자인, 홈페이지형 블로그, 브랜드 블로그 운영."
+url: "https://wolhyong.github.io"
+baseurl: "/jastplan.github.io"
+
+lang: ko
+timezone: Asia/Seoul
+
+author: "자스트기획"
+logo: "/assets/images/logo.svg"
+
+contact_url: "https://jastplan.tistory.com/category/%EA%B3%A0%EA%B0%9D%EC%84%BC%ED%84%B0/1%3A1%20%EB%AC%B8%EC%9D%98"
+
+markdown: kramdown
+kramdown:
+  input: GFM
+  auto_ids: true
+  hard_wrap: false
+  syntax_highlighter: none
+
+permalink: /insights/:title/
+
+plugins:
+  - jekyll-sitemap
+  - jekyll-feed
+  - jekyll-seo-tag
+
+feed:
+  path: feed.xml
+
+defaults:
+  - scope:
+      path: ""
+      type: posts
+    values:
+      layout: post
+      image: /assets/images/og-image.png
+  - scope:
+      path: ""
+      type: pages
+    values:
+      layout: page
+      image: /assets/images/og-image.png
+
+exclude:
+  - Gemfile
+  - Gemfile.lock
+  - README.md
+  - .build-tmp
+  - vendor

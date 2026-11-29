@@ -1,0 +1,41 @@
+<footer class="site-footer">
+  <div class="container footer-main">
+    <div class="footer-brand">
+      <a class="footer-logo" href="{{ '/' | relative_url }}" aria-label="자스트기획 홈">
+        <img src="{{ '/assets/images/logo-inverse.svg' | relative_url }}" alt="" width="34" height="34">
+        <span class="footer-logo-text">자스트기획<em>JASTPLAN</em></span>
+      </a>
+      <p class="footer-summary">브랜드 블로그를 디자인하고 운영하는 광고실행사입니다. 2018년부터 블로그 디자인, 홈페이지형 블로그, 브랜드 블로그 운영을 해 왔습니다.</p>
+    </div>
+
+    <nav class="footer-col" aria-label="바로가기">
+      <h2 class="footer-title">바로가기</h2>
+      <ul>
+        <li><a href="{{ '/insights/' | relative_url }}">인사이트</a></li>
+        <li><a href="{{ '/categories/' | relative_url }}">카테고리</a></li>
+        <li><a href="{{ '/services/' | relative_url }}">서비스</a></li>
+        <li><a href="{{ '/about/' | relative_url }}">소개</a></li>
+      </ul>
+    </nav>
+
+    <nav class="footer-col" aria-label="서비스">
+      <h2 class="footer-title">서비스</h2>
+      <ul>
+        {% for service in site.data.services %}
+        <li><a href="{{ '/services/' | relative_url }}#{{ service.anchor }}">{{ service.title }}</a></li>
+        {% endfor %}
+      </ul>
+    </nav>
+
+    <div class="footer-col footer-contact">
+      <h2 class="footer-title">문의</h2>
+      <p>평일 09:00 – 18:00<br>주말·공휴일 휴무</p>
+      <a class="footer-mail" href="{{ site.contact_url }}" target="_blank" rel="noopener">1:1 문의 남기기 <span aria-hidden="true">↗</span></a>
+    </div>
+  </div>
+
+  <div class="container footer-bottom">
+    <p class="copyright">© 2026 자스트기획 (JASTPLAN). All rights reserved.</p>
+    <p class="footer-note">블로그 디자인 · 홈페이지형 블로그 · 검색 유입 콘텐츠</p>
+  </div>
+</footer>

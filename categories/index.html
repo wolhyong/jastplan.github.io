@@ -1,0 +1,32 @@
+---
+layout: page
+title: "카테고리"
+eyebrow: "Categories"
+lead: "블로그를 운영하며 다루는 세 가지 주제입니다. 관심 있는 곳부터 읽어 보세요."
+permalink: /categories/
+description: "자스트기획 인사이트의 카테고리별 글 목록."
+---
+{% for cat in site.data.categories %}
+{% assign cat_posts = site.categories[cat.name] %}
+<section class="category-block" id="{{ cat.slug }}">
+  <div class="category-head">
+    <p class="eyebrow">{{ cat.en }}</p>
+    <h2>{{ cat.name }}</h2>
+    <p>{{ cat.desc }}</p>
+  </div>
+  <ul class="post-list">
+    {% if cat_posts %}
+      {% for post in cat_posts %}
+      <li>
+        <a href="{{ post.url | relative_url }}">
+          <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%Y.%m.%d" }}</time>
+          <span class="list-title">{{ post.title }}</span>
+        </a>
+      </li>
+      {% endfor %}
+    {% else %}
+      <li class="empty">이 주제의 첫 글을 준비하고 있습니다.</li>
+    {% endif %}
+  </ul>
+</section>
+{% endfor %}
