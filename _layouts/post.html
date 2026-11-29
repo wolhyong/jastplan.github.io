@@ -52,6 +52,13 @@ layout: default
         </div>
       </div>
 
+      <nav class="post-cats" aria-label="카테고리">
+        <span class="post-cats-label">카테고리</span>
+        {% for cat in site.data.categories %}
+        <a class="tag{% if cat.slug == page.category_slug %} is-current{% endif %}" href="{{ '/insights/' | relative_url }}?category={{ cat.slug }}">{{ cat.name }}</a>
+        {% endfor %}
+      </nav>
+
       {% if page.previous or page.next %}
       <nav class="post-nav" aria-label="글 이동">
         {% if page.previous %}
