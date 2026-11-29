@@ -1,7 +1,8 @@
-# 자스트기획 (JASTPLAN) — 브랜드 블로그 디자인 에이전시 스킨
+# 자스트기획 (JASTPLAN) — 광고실행사 사이트
 
-`wolhyong/jastplan.github.io` 저장소의 Jekyll 사이트입니다. GitHub Pages에서
-`https://wolhyong.github.io/jastplan.github.io/` 로 서비스됩니다.
+`wolhyong/jastplan.github.io` 저장소의 Jekyll 사이트입니다. **https://jastplan.pages.dev**
+(Cloudflare Pages)에서 서비스됩니다. 같은 사이트가 두 주소에 뜨지 않도록 GitHub Pages는
+꺼 두었습니다(Settings > Pages > Source = None).
 
 ## 구조
 
@@ -19,8 +20,9 @@ assets/images/       logo.svg · logo-inverse.svg · 파비콘 · og-image
 
 ## 배포
 
-`main` 브랜치에 푸시하면 GitHub Pages(legacy 빌드)가 자동으로 Jekyll을 실행합니다.
-Cloudflare Pages 등 루트 경로로 옮길 때는 `_config.yml`의 `baseurl`만 `""`로 바꾸면 됩니다.
+`main` 브랜치에 푸시하면 Cloudflare Pages가 `_config.yml` + `_config_cloudflare.yml`로
+빌드해 자동 배포합니다(빌드 명령 `bundle exec jekyll build --config _config.yml,_config_cloudflare.yml`,
+출력 `_site`). GitHub Pages는 꺼져 있으므로 `_config.yml`의 `baseurl`은 과거 경로를 위한 값으로만 남아 있습니다.
 
 ## 글 추가
 
