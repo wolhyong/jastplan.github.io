@@ -2134,8 +2134,11 @@ body.nav-open .nav-toggle-bar:last-child {
 
 @media (max-width: 900px) {
   .site-nav {
-    position: fixed;
-    inset: 74px 0 0;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    height: calc(100vh - 74px);
     z-index: 55;
     flex-direction: column;
     align-items: stretch;
@@ -2145,11 +2148,16 @@ body.nav-open .nav-toggle-bar:last-child {
     background: var(--white);
     border-top: 1px solid var(--line);
     overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
     opacity: 0;
     visibility: hidden;
     transform: translateY(-8px);
     transition: opacity 0.22s var(--ease), transform 0.22s var(--ease),
       visibility 0.22s;
+  }
+
+  body.nav-open {
+    overflow: hidden;
   }
 
   body.nav-open .site-nav {
@@ -2257,7 +2265,7 @@ body.nav-open .nav-toggle-bar:last-child {
   }
 
   .site-nav {
-    inset: 66px 0 0;
+    height: calc(100vh - 66px);
   }
 
   .brand-name {
