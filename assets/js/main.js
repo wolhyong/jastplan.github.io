@@ -108,6 +108,11 @@
       wrap.className = "table-scroll";
       table.parentNode.insertBefore(wrap, table);
       wrap.appendChild(table);
+
+      var hint = doc.createElement("p");
+      hint.className = "table-hint";
+      hint.textContent = "표는 옆으로 넘겨 볼 수 있습니다";
+      wrap.parentNode.insertBefore(hint, wrap.nextSibling);
     });
   }
 
