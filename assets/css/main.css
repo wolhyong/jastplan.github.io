@@ -2510,13 +2510,12 @@ body.nav-open .nav-toggle-bar:last-child {
   border-bottom: 1px solid var(--line);
 }
 
-/* aspect-ratio를 지원하지 않는 브라우저(사파리 14 이하)용 4:3 높이 확보 */
-@supports not (aspect-ratio: 4 / 3) {
-  .work-thumb::before {
-    content: "";
-    display: block;
-    padding-top: 75%;
-  }
+/* aspect-ratio를 쓰지 못하는 환경(사파리 14 이하, 버튼 내부 ratio 계산 오류)
+   에서도 높이가 0으로 무너지지 않도록 padding 비율로도 4:3을 확보한다. */
+.work-thumb::before {
+  content: "";
+  display: block;
+  padding-top: 75%;
 }
 
 .work-thumb img {
