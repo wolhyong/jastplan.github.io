@@ -37,6 +37,9 @@
 html {
   -webkit-text-size-adjust: 100%;
   scroll-behavior: smooth;
+  /* 어떤 요소가 넘치더라도 페이지가 가로로 밀리지 않게 한다.
+     clip은 hidden과 달리 스크롤 컨테이너를 만들지 않아 sticky 헤더를 깨지 않는다. */
+  overflow-x: clip;
 }
 
 body {
@@ -1080,6 +1083,7 @@ body.nav-open .nav-toggle-bar:last-child {
   font-weight: 500;
   color: var(--ink-2);
   cursor: pointer;
+  touch-action: manipulation;
   transition: background 0.2s var(--ease), color 0.2s var(--ease),
     border-color 0.2s var(--ease);
 }
@@ -2456,16 +2460,23 @@ body.nav-open .nav-toggle-bar:last-child {
   gap: 18px;
 }
 
+/* 그리드 아이템의 min-width:auto가 이미지 고유 크기(500px)만큼 늘어나
+   iOS Safari에서 카드가 트랙 밖으로 밀리던 문제를 막는다. */
 .work-card {
   display: flex;
+  min-width: 0;
+  max-width: 100%;
 }
 
 .work-card-inner {
   display: flex;
   flex-direction: column;
   width: 100%;
+  min-width: 0;
+  max-width: 100%;
   padding: 0;
   overflow: hidden;
+  touch-action: manipulation;
   text-align: left;
   background: var(--white);
   border: 1px solid var(--line);
@@ -2486,18 +2497,42 @@ body.nav-open .nav-toggle-bar:last-child {
   outline-offset: 3px;
 }
 
+/* 썸네일 상자 크기를 4:3으로 완전히 고정하고, 이미지는 absolute로 띄워
+   원본 비율·고유 크기가 레이아웃을 밀지 못하게 한다. (iOS Safari 방어) */
 .work-thumb {
+  position: relative;
   display: block;
+  width: 100%;
+  max-width: 100%;
   aspect-ratio: 4 / 3;
+  overflow: hidden;
   background: var(--surface);
   border-bottom: 1px solid var(--line);
 }
 
+/* aspect-ratio를 지원하지 않는 브라우저(사파리 14 이하)용 4:3 높이 확보 */
+@supports not (aspect-ratio: 4 / 3) {
+  .work-thumb::before {
+    content: "";
+    display: block;
+    padding-top: 75%;
+  }
+}
+
 .work-thumb img {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  display: block;
   width: 100%;
   height: 100%;
+  max-width: 100%;
+  max-height: 100%;
   padding: 10px;
   object-fit: contain;
+  object-position: center;
 }
 
 .work-body {
@@ -2505,7 +2540,14 @@ body.nav-open .nav-toggle-bar:last-child {
   flex-direction: column;
   gap: 6px;
   flex: 1;
+  min-width: 0;
   padding: 16px 18px 18px;
+}
+
+.work-body > * {
+  min-width: 0;
+  max-width: 100%;
+  overflow-wrap: anywhere;
 }
 
 .work-top {
@@ -2554,7 +2596,10 @@ body.nav-open .nav-toggle-bar:last-child {
   display: flex;
   flex-direction: column;
   width: 100%;
+  min-width: 0;
+  max-width: 100%;
   overflow: hidden;
+  touch-action: manipulation;
   background: var(--white);
   border: 1px solid var(--line);
   border-radius: var(--radius);
@@ -2597,6 +2642,7 @@ body.lightbox-open {
   display: grid;
   grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
   width: min(1080px, 100%);
+  max-width: 100%;
   max-height: min(88vh, 860px);
   overflow: hidden;
   background: var(--white);
@@ -2611,6 +2657,7 @@ body.lightbox-open {
   z-index: 3;
   display: grid;
   place-items: center;
+  touch-action: manipulation;
   width: 38px;
   height: 38px;
   padding: 0;
@@ -2643,10 +2690,13 @@ body.lightbox-open {
   display: grid;
   place-items: center;
   flex: 1;
+  min-width: 0;
   min-height: 0;
+  overflow: hidden;
 }
 
 .lightbox-frame img {
+  display: block;
   max-width: 100%;
   max-height: min(64vh, 620px);
   width: auto;
@@ -2662,6 +2712,7 @@ body.lightbox-open {
   transform: translateY(-50%);
   display: grid;
   place-items: center;
+  touch-action: manipulation;
   width: 36px;
   height: 36px;
   padding: 0;
