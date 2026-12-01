@@ -50,21 +50,19 @@ tags: ["구글 서치콘솔", "사이트맵", "색인"]
     <polygon points="360,84 356,76 364,76" fill="#9B948B"/>
     <rect x="180" y="86" width="360" height="44" rx="6" fill="#FFFFFF" stroke="#E4DFD8"/>
     <text x="360" y="113" text-anchor="middle" font-size="13" fill="#111111">브라우저에서 사이트맵 주소가 열리나?</text>
-    <line x1="540" y1="108" x2="552" y2="108" stroke="#9B948B" stroke-width="1.5"/>
-    <polygon points="558,108 550,104 550,112" fill="#9B948B"/>
-    <text x="546" y="100" text-anchor="middle" font-size="10" fill="#6F6A63">아니오</text>
-    <rect x="560" y="86" width="140" height="44" rx="6" fill="#DC143B"/>
-    <text x="630" y="113" text-anchor="middle" font-size="12" fill="#FFFFFF">주소·서버 응답</text>
+    <line x1="540" y1="108" x2="554" y2="108" stroke="#9B948B" stroke-width="1.5"/>
+    <polygon points="560,108 552,104 552,112" fill="#9B948B"/>
+    <rect x="562" y="86" width="138" height="44" rx="6" fill="#DC143B"/>
+    <text x="631" y="113" text-anchor="middle" font-size="11.5" fill="#FFFFFF">아니오 · 주소 확인</text>
     <line x1="360" y1="130" x2="360" y2="156" stroke="#9B948B" stroke-width="1.5"/>
     <polygon points="360,162 356,154 364,154" fill="#9B948B"/>
     <text x="374" y="150" font-size="10" fill="#6F6A63">예</text>
     <rect x="180" y="164" width="360" height="44" rx="6" fill="#FFFFFF" stroke="#E4DFD8"/>
     <text x="360" y="191" text-anchor="middle" font-size="13" fill="#111111">URL 검사에서 가져오기가 성공하나?</text>
-    <line x1="540" y1="186" x2="552" y2="186" stroke="#9B948B" stroke-width="1.5"/>
-    <polygon points="558,186 550,182 550,190" fill="#9B948B"/>
-    <text x="546" y="178" text-anchor="middle" font-size="10" fill="#6F6A63">아니오</text>
-    <rect x="560" y="164" width="140" height="44" rx="6" fill="#DC143B"/>
-    <text x="630" y="191" text-anchor="middle" font-size="12" fill="#FFFFFF">robots·차단 확인</text>
+    <line x1="540" y1="186" x2="554" y2="186" stroke="#9B948B" stroke-width="1.5"/>
+    <polygon points="560,186 552,182 552,190" fill="#9B948B"/>
+    <rect x="562" y="164" width="138" height="44" rx="6" fill="#DC143B"/>
+    <text x="631" y="191" text-anchor="middle" font-size="11.5" fill="#FFFFFF">아니오 · 차단 확인</text>
     <line x1="360" y1="208" x2="360" y2="232" stroke="#9B948B" stroke-width="1.5"/>
     <polygon points="360,238 356,230 364,230" fill="#9B948B"/>
     <text x="374" y="228" font-size="10" fill="#6F6A63">예</text>
