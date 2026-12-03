@@ -15,12 +15,13 @@ tags: ["블로그 마케팅", "블로그 대행 비용", "견적"]
 
 <div class="table-scroll">
 <table>
+  <colgroup><col style="width:15%"><col style="width:47%"><col style="width:38%"></colgroup>
   <thead>
     <tr><th>공개한 곳</th><th>공개된 값</th><th>숫자를 읽을 때</th></tr>
   </thead>
   <tbody>
-    <tr><td>크몽 가격 안내<br>(2025-09-17 게시)</td><td>월 30만 원부터. 기본형 약 10만 원, 기획과 키워드 전략을 넣으면 20만~30만 원, 프리미엄 70만~85만 원</td><td>자사 거래 데이터 기준이라고만 적혀 있고, 그 가격에 몇 편이 들어가는지는 나오지 않음</td></tr>
-    <tr><td>숨고 견적 페이지<br>(2026-12-03 조회)</td><td>건당 평균 30만 원, 최저 2만 5천 원, 최고 120만 원</td><td>누적 거래 57,654건, 고수 28,448명 기준. 집계 기간과 표본은 공개되지 않음</td></tr>
+    <tr><td>크몽</td><td>월 30만 원부터. 기본형 약 10만 원, 기획과 키워드 전략을 넣으면 20만~30만 원, 프리미엄 70만~85만 원 (2025년 9월 17일 게시, 2026년 12월 3일 조회)</td><td>자사 거래 데이터 기준이라고만 적혀 있고, 그 가격에 몇 편이 들어가는지는 나오지 않음</td></tr>
+    <tr><td>숨고</td><td>건당 평균 30만 원, 최저 2만 5천 원, 최고 120만 원 (2026년 12월 3일 조회)</td><td>누적 거래 57,654건, 고수 28,448명 기준. 집계 기간과 표본은 공개되지 않음</td></tr>
   </tbody>
 </table>
 </div>
@@ -46,33 +47,30 @@ tags: ["블로그 마케팅", "블로그 대행 비용", "견적"]
     <rect x="24" y="88" width="192" height="212" rx="6" fill="#FFFFFF" stroke="#E4DFD8"/>
     <rect x="24" y="88" width="192" height="34" rx="6" fill="#111111"/>
     <text x="120" y="110" text-anchor="middle" font-size="13" fill="#FFFFFF">포함</text>
-    <text x="44" y="148" font-size="12" fill="#3D3A36">키워드 조사</text>
-    <text x="44" y="178" font-size="12" fill="#3D3A36">원고 작성</text>
-    <text x="44" y="208" font-size="12" fill="#3D3A36">발행</text>
-    <text x="44" y="238" font-size="12" fill="#3D3A36">순위 추적</text>
-    <text x="44" y="272" font-size="10.5" fill="#6F6A63">계약서에 적혀야</text>
-    <text x="44" y="287" font-size="10.5" fill="#6F6A63">비교가 됩니다</text>
+    <text x="44" y="148" font-size="12.5" fill="#3D3A36">키워드 조사</text>
+    <text x="44" y="178" font-size="12.5" fill="#3D3A36">원고 작성</text>
+    <text x="44" y="208" font-size="12.5" fill="#3D3A36">발행</text>
+    <text x="44" y="238" font-size="12.5" fill="#3D3A36">순위 추적</text>
+    <text x="44" y="278" font-size="11" fill="#6F6A63">계약서 기준</text>
     <rect x="264" y="88" width="192" height="212" rx="6" fill="#FFFFFF" stroke="#E4DFD8"/>
     <rect x="264" y="88" width="192" height="34" rx="6" fill="#FF4500"/>
     <text x="360" y="110" text-anchor="middle" font-size="13" fill="#FFFFFF">조건부</text>
-    <text x="284" y="148" font-size="12" fill="#3D3A36">촬영·사진</text>
-    <text x="284" y="178" font-size="12" fill="#3D3A36">수정 횟수</text>
-    <text x="284" y="208" font-size="12" fill="#3D3A36">채널 추가</text>
-    <text x="284" y="238" font-size="12" fill="#3D3A36">월 보고 범위</text>
-    <text x="284" y="272" font-size="10.5" fill="#6F6A63">금액에 따라</text>
-    <text x="284" y="287" font-size="10.5" fill="#6F6A63">빠지거나 붙습니다</text>
+    <text x="284" y="148" font-size="12.5" fill="#3D3A36">촬영·사진</text>
+    <text x="284" y="178" font-size="12.5" fill="#3D3A36">수정 횟수</text>
+    <text x="284" y="208" font-size="12.5" fill="#3D3A36">채널 추가</text>
+    <text x="284" y="238" font-size="12.5" fill="#3D3A36">월 보고 범위</text>
+    <text x="284" y="278" font-size="11" fill="#6F6A63">금액에 따라</text>
     <rect x="504" y="88" width="192" height="212" rx="6" fill="#FFFFFF" stroke="#E4DFD8"/>
     <rect x="504" y="88" width="192" height="34" rx="6" fill="#DC143B"/>
     <text x="600" y="110" text-anchor="middle" font-size="13" fill="#FFFFFF">별도</text>
-    <text x="524" y="148" font-size="12" fill="#3D3A36">광고비</text>
-    <text x="524" y="178" font-size="12" fill="#3D3A36">체험단 제품</text>
-    <text x="524" y="208" font-size="12" fill="#3D3A36">영상 제작</text>
-    <text x="524" y="238" font-size="12" fill="#3D3A36">부가세</text>
-    <text x="524" y="272" font-size="10.5" fill="#6F6A63">견적 밖에서</text>
-    <text x="524" y="287" font-size="10.5" fill="#6F6A63">따로 나갑니다</text>
+    <text x="524" y="148" font-size="12.5" fill="#3D3A36">광고비</text>
+    <text x="524" y="178" font-size="12.5" fill="#3D3A36">체험단 제품</text>
+    <text x="524" y="208" font-size="12.5" fill="#3D3A36">영상 제작</text>
+    <text x="524" y="238" font-size="12.5" fill="#3D3A36">부가세</text>
+    <text x="524" y="278" font-size="11" fill="#6F6A63">견적 밖</text>
     <text x="360" y="328" text-anchor="middle" font-size="11.5" fill="#6F6A63">세 칸을 같은 순서로 채우면 두 견적이 비교됩니다</text>
   </svg>
-  <figcaption>같은 금액이라도 어느 칸에 무엇이 들어 있는지에 따라 다른 상품입니다.</figcaption>
+  <figcaption>왼쪽 칸은 계약서에 적혀야 비교가 되고, 가운데 칸은 금액에 따라 빠지거나 붙으며, 오른쪽 칸은 견적 밖에서 따로 나갑니다.</figcaption>
 </figure>
 
 ## 편당 단가로 바꾸면 바로 보입니다
